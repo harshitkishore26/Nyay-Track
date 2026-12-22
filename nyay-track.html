@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nyay Track | Online police complaint portal (demo)</title>
+<meta name="claude:search" content="Nyay Track is a demo police complaint portal where a person fills a three-step complaint form, gets a tracking number and checks its status. Navy and khaki design with helpline numbers.">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f5f9;--card:#fff;--ink:#12233a;--mute:#53647a;--line:#d5dee9;--navy:#0b2a4a;--khaki:#c9a96a;--red:#b3261e;--ok:#1b7a4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a1522;--card:#112236;--ink:#e8eef6;--mute:#9db0c8;--line:#27405c;--ok:#5fce95}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1522;--card:#112236;--ink:#e8eef6;--mute:#9db0c8;--line:#27405c;--ok:#5fce95}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.1rem,6vw,3.6rem)}h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.strip{background:var(--red);color:#fff;text-align:center;padding:6px 12px;font-size:.9rem}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--khaki)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 1.35rem "Zilla Slab",serif}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{background:var(--navy);color:#fff;padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.hero p{color:#cdd9e8;max-width:34rem}
+.btn{display:inline-block;background:var(--khaki);color:#12233a;border:0;border-radius:6px;padding:12px 22px;font:600 1rem Mukta,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+:focus-visible{outline:3px solid var(--khaki);outline-offset:2px}
+.sos{border:1px solid #ffffff40;border-radius:10px;overflow:hidden}
+.sos a{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;color:#fff;text-decoration:none;border-bottom:1px solid #ffffff26}
+.sos b{font:700 1.6rem "Zilla Slab",serif;color:var(--khaki)}
+section{padding:56px 0 0}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cats button{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--khaki);padding:14px 16px;font:inherit;cursor:pointer;border-radius:4px}
+.cats button:hover{border-left-color:var(--red)}.cats strong{display:block}.cats span{color:var(--mute);font-size:.95rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.steps{display:flex;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.steps li{flex:1;border-top:4px solid var(--line);padding-top:6px;color:var(--mute);font-size:.95rem}
+.steps li.on{border-color:var(--khaki);color:var(--ink);font-weight:600}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+[hidden]{display:none!important}
+label{display:block;font-weight:600}.full{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:400 1rem Mukta,sans-serif}
+input[type=checkbox]{display:inline;width:auto;margin-right:8px}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.id{font:700 1.7rem "Zilla Slab",serif;letter-spacing:.03em;overflow-wrap:anywhere}
+.track{display:flex;gap:10px;flex-wrap:wrap}.track input{flex:1;min-width:200px;margin:0}
+.tl{list-style:none;padding:0;margin:20px 0 0}
+.tl li{border-left:3px solid var(--line);padding:0 0 18px 18px;color:var(--mute)}
+.tl li.done{border-color:var(--ok);color:var(--ink)}.tl li.done strong{color:var(--ok)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+footer{background:var(--navy);color:#cdd9e8;margin-top:64px;padding:28px 0;font-size:.95rem}
+@media(max-width:720px){.hero .wrap,fieldset{grid-template-columns:1fr}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 4px 18px #0004}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+section{scroll-margin-top:90px}
+.brand small{display:block;font:400 .8rem Mukta,sans-serif;color:var(--khaki)}
+.hero{background:radial-gradient(circle at 85% 0,#1d4f86 0,transparent 55%),repeating-linear-gradient(135deg,transparent 0 22px,#ffffff06 22px 23px),var(--navy);padding:72px 0 80px;border-bottom:8px solid var(--khaki)}
+.sos{background:#ffffff10;box-shadow:0 20px 45px #0006}.sos a:hover{background:#ffffff1c}
+.panel{border-top:5px solid var(--navy);box-shadow:0 14px 36px #0b2a4a1f;padding:28px}
+.cats button{padding:20px;border-radius:8px;transition:transform .15s,box-shadow .15s}.cats button:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0b2a4a26}
+.btn:hover{filter:brightness(1.08)}
+footer{border-top:5px solid var(--khaki);padding:44px 0 20px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+footer h3{color:#fff;font-size:1.1rem}
+footer a{display:block;color:#cdd9e8;text-decoration:none;padding:3px 0}footer a:hover{color:var(--khaki)}
+footer details{border-color:#ffffff26}
+.legal{margin-top:28px;border-top:1px solid #ffffff26;padding-top:16px;font-size:.9rem}
+@media(max-width:720px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}header{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cats button{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip">Demonstration site. Complaints here are not sent to any police station. In an emergency, call 112.</div>
+<header><div class="wrap">
+<div class="brand">
+<svg width="52" height="58" viewBox="0 0 64 72" role="img" aria-label="Nyay Track police-style badge"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6e3ac"/><stop offset=".5" stop-color="#c9a96a"/><stop offset="1" stop-color="#8d6f34"/></linearGradient></defs><path d="M32 2 41 7l11-1 3 11 7 7-5 10 1 14-12 8-14 14-14-14-12-8 1-14-5-10 7-7 3-11 11 1Z" fill="url(#g)"/><circle cx="32" cy="33" r="21" fill="#0b2a4a" stroke="#fff3cf" stroke-width="1.5"/><path d="m32 18 4 9 10 1-7.500 6.500 2.500 10-9-5.500-9 5.500 2.500-10L18 28l10-1Z" fill="url(#g)"/><rect x="12" y="49" width="40" height="11" rx="2" fill="#b3261e"/><text x="32" y="57" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="1" fill="#fff">POLICE</text></svg>
+<svg width="42" height="42" viewBox="0 0 42 42" role="img" aria-label="Nyay Track logo"><rect width="42" height="42" rx="10" fill="#fff"/><path d="M21 8v24M11 13h20M13 33h16" stroke="#0b2a4a" stroke-width="3" stroke-linecap="round"/><path d="m11 14-5 10q5 5 10 0Zm20 0-5 10q5 5 10 0Z" fill="#b3261e"/></svg>
+<span>Nyay Track<small>Online complaint desk (demo)</small></span></div>
+<nav><a href="#file">File complaint</a><a href="#track">Track status</a><a href="#help">Help</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div><h1>Report it. Get a number. Follow it to the end.</h1>
+<p>File a police complaint from your phone or computer in three steps, then check its progress any time with your tracking number.</p>
+<p><a class="btn" href="#file">File a complaint</a> <a class="btn alt" href="#track">Track a complaint</a></p></div>
+<div class="sos" aria-label="Emergency helplines">
+<a href="tel:112"><span>Police and all emergencies</span><b>112</b></a>
+<a href="tel:1930"><span>Cyber fraud helpline</span><b>1930</b></a>
+<a href="tel:181"><span>Women helpline</span><b>181</b></a>
+<a href="tel:1098"><span>Child helpline</span><b>1098</b></a></div>
+</div></div>
+
+<main class="wrap">
+<section><h2>What do you want to report?</h2><div class="cats" id="cats"></div></section>
+
+<section id="file"><h2>File a complaint</h2>
+<div class="panel">
+<form id="form">
+<ol class="steps"><li class="on">Your details</li><li>Incident</li><li>Review</li></ol>
+<fieldset data-step>
+<label>Full name<input name="Name" required autocomplete="name"></label>
+<label>Mobile number<input name="Mobile" required inputmode="numeric" pattern="[6-9][0-9]{9}" title="10-digit Indian mobile number"></label>
+<label>Email (optional)<input name="Email" type="email"></label>
+<label>City or district<input name="District" required></label>
+<label class="full">Address<input name="Address" required></label>
+</fieldset>
+<fieldset data-step hidden disabled>
+<label>Complaint type<select name="Type" id="type" required><option value="">Choose a type</option></select></label>
+<label>Date and time of incident<input name="When" type="datetime-local" required></label>
+<label class="full">Place of incident<input name="Place" required></label>
+<label class="full">What happened?<textarea name="Details" rows="5" required minlength="30" placeholder="Describe events in order. Mention people, items and amounts."></textarea></label>
+<label class="full">Evidence (optional)<input type="file" id="files" multiple accept="image/*,.pdf,video/*,audio/*"></label>
+</fieldset>
+<fieldset data-step hidden disabled>
+<div class="full" id="review"></div>
+<label class="full"><input type="checkbox" required>The information above is true to the best of my knowledge.</label>
+</fieldset>
+<div class="row"><button type="button" class="btn alt" id="back" hidden>Back</button><button class="btn" id="next">Continue</button></div>
+</form>
+<div id="done" hidden aria-live="polite"><h3>Complaint recorded in this demo</h3><p>Your tracking number</p><div class="id" id="newid"></div><p><button class="btn" id="see">See status</button> <button class="btn alt" id="again">File another</button></p></div>
+</div></section>
+
+<section id="track"><h2>Track your complaint</h2>
+<div class="panel"><form class="track" id="tform"><input id="q" aria-label="Tracking number" placeholder="Tracking number, try NT-2026-100001" required><button class="btn">Check status</button></form><div id="result" aria-live="polite"></div></div></section>
+
+<section id="help"><h2>Questions people ask</h2>
+<details><summary>Is a complaint the same as an FIR?</summary><p>No. An FIR is registered by police for a cognizable offence. A complaint is your report; police decide the next legal step.</p></details>
+<details><summary>Which police station should I go to?</summary><p>Any station can take information about a cognizable offence and transfer it (often called a Zero FIR).</p></details>
+<details><summary>What should I keep ready?</summary><p>An ID, dates, the place, photos or screenshots, and transaction numbers for money fraud.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><div class="fgrid">
+<div><h3>Nyay Track</h3><p>A simple way to write up an incident, keep a tracking number and follow its progress.</p></div>
+<div><h3>Services</h3><a href="#file">File a complaint</a><a href="#track">Track status</a><a href="#help">Common questions</a></div>
+<div><h3>Helplines</h3><a href="tel:112">Emergency: 112</a><a href="tel:1930">Cyber fraud: 1930</a><a href="tel:181">Women: 181</a><a href="tel:1098">Child: 1098</a></div>
+<div><h3>Official portals</h3><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">National cyber crime portal</a><a href="https://digitalpolice.gov.in" target="_blank" rel="noopener">Digital Police portal</a></div></div>
+<details><summary>Privacy</summary><p>This demo sends no complaint data to a server. A tracking number, complaint type, district and date are saved in this browser.</p></details>
+<details><summary>Terms of use</summary><p>For demonstration only. Submitting the form does not create a police complaint or FIR.</p></details>
+<div class="legal">© 2026 Nyay Track. Independent project, not affiliated with any police department or government.</div></div></footer>
+
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const C=[["Theft or burglary","Stolen phone, vehicle or property"],["Cyber crime","Online fraud, hacking, fake profiles"],["Harassment or threat","Stalking, abuse, intimidation"],["Missing person","Report someone who cannot be found"],["Lost document","ID card, passport, certificates"],["Other complaint","Anything not listed above"]];
+C.forEach(([n,d])=>{$('#type').add(new Option(n));const b=document.createElement('button');b.innerHTML=`<strong>${n}</strong><span>${d}</span>`;b.onclick=()=>{$('#again').click();$('#type').value=n;$('#file').scrollIntoView()};$('#cats').append(b)});
+let mem={};
+try{mem=JSON.parse(localStorage.getItem('nyay'))||{}}catch(e){}
+let step=0;
+const form=$('#form'), sets=all('[data-step]');
+function show(n){step=n;sets.forEach((f,i)=>{f.hidden=f.disabled=i!==n});all('.steps li').forEach((l,i)=>l.classList.toggle('on',i<=n));$('#back').hidden=!n;$('#next').textContent=n===2?'Submit complaint':'Continue'}
+function data(){sets.forEach(f=>f.disabled=false);const d=Object.fromEntries(new FormData(form));d.Evidence=[...$('#files').files].map(f=>f.name).join(', ')||'None';show(step);return d}
+form.onsubmit=e=>{e.preventDefault();
+if(step<2){show(step+1);if(step===2){const r=$('#review');r.textContent='';for(const[k,v]of Object.entries(data())){const p=document.createElement('p'),b=document.createElement('b');b.textContent=k+': ';p.append(b,v||'Not given');r.append(p)}}return}
+const d=data(), id='NT-'+new Date().getFullYear()+'-'+Math.floor(200000+Math.random()*799999);
+mem[id]={type:d.Type,district:d.District,date:new Date().toLocaleDateString('en-IN'),stage:1};
+try{localStorage.setItem('nyay',JSON.stringify(mem))}catch(e){}
+$('#newid').textContent=id;form.hidden=true;$('#done').hidden=false};
+$('#back').onclick=()=>show(step-1);
+$('#again').onclick=()=>{form.reset();show(0);form.hidden=false;$('#done').hidden=true};
+$('#see').onclick=()=>{$('#q').value=$('#newid').textContent;$('#tform').requestSubmit();$('#track').scrollIntoView()};
+$('#tform').onsubmit=e=>{e.preventDefault();const id=$('#q').value.trim().toUpperCase(), r=$('#result');
+const c=id==='NT-2026-100001'?{type:'Theft or burglary (sample)',district:'Sample district',date:'12/12/2026',stage:3}:mem[id];
+if(!c){r.textContent='No complaint found for that number in this browser. Check the number and try again.';return}
+r.innerHTML='<h3></h3><ul class="tl">'+['Complaint received','Verified by desk officer','Officer assigned, inquiry open','Action taken and closed'].map((s,i)=>`<li class="${i<c.stage?'done':''}"><strong>${s}</strong><br>${i<c.stage?'Completed':'Pending'}</li>`).join('')+'</ul>';
+r.querySelector('h3').textContent=`${c.type}, ${c.district}, filed ${c.date}`;r.querySelector('h3').style.marginTop='20px'};
+</script>
+</body>
+</html>
